@@ -1,7 +1,7 @@
 /* 좌측 조건 패널. 세로 탭(SideTabs) 오른쪽에 둔다. */
 .filter-panel {
   left: 80px;
-  width: 300px;
+  width: 324px;
   overflow: hidden;
 }
 

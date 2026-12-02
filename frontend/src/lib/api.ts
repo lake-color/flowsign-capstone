@@ -37,9 +37,8 @@ const get = <T>(path: string, signal?: AbortSignal) => request<T>(path, signal)
 const post = <T>(path: string, payload: unknown, signal?: AbortSignal) =>
   request<T>(path, signal, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
 
-// 조건 패널에 지역·게시대 용도 선택이 아직 없어 명세 2.1 기본 조건(3개 시, 상업용·겸용)으로 추천한다.
+// 조건 패널에 지역 선택이 아직 없어 명세 2.1 기본 조건(3개 시)으로 추천한다.
 const RECOMMEND_CITIES = ['ANYANG', 'GUNPO', 'SIHEUNG']
-const RECOMMEND_PURPOSES = ['COMMERCIAL', 'MIXED']
 const RECOMMEND_PAGE_SIZE = 10
 
 /** 조회 조건 → 추천 요청 본문 criteria (명세 2.1 Criteria) */
@@ -57,7 +56,7 @@ function toCriteria(q: PopulationQuery) {
       ...(q.periodKind === 'MONTH' ? { month: q.month } : {}),
     },
     dayType: q.dayType,
-    purposes: RECOMMEND_PURPOSES,
+    purposes: q.purposes,
   }
 }
 
