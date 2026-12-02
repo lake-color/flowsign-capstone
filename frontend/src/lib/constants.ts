@@ -18,6 +18,8 @@ export const DEFAULT_QUERY: PopulationQuery = {
   season: 'SUMMER',
   month: 1,
   dayType: 'ALL',
+  // 명세 2.1 기본 조건: 상업용·겸용
+  purposes: ['COMMERCIAL', 'MIXED'],
 }
 
 /** 추천 점수 비율 슬라이더 기본값: 유동 규모 5 : 타깃 비율 5 (서버 기본 배점 40:40과 같음) */

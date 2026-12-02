@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { AGE_LABEL, DEFAULT_QUERY, TIME_BANDS } from '../lib/constants'
-import type { PopulationQuery } from '../lib/types'
+import { AGE_LABEL, DEFAULT_QUERY, PURPOSE_LABEL, TIME_BANDS } from '../lib/constants'
+import type { PopulationQuery, Purpose } from '../lib/types'
 import './FilterPanel.css'
 
 interface Props {
@@ -21,6 +21,7 @@ const SEASON_OPTIONS = [
   ['SPRING', '봄', '3~5월'], ['SUMMER', '여름', '6~8월'], ['AUTUMN', '가을', '9~11월'], ['WINTER', '겨울', '12·1·2월'],
 ] as const
 const DAY_OPTIONS = [['ALL', '전체'], ['WEEKDAY', '주중'], ['WEEKEND', '주말']] as const
+const PURPOSES = Object.keys(PURPOSE_LABEL) as Purpose[]
 // 칩 폭이 좁아 '시'를 뺀 짧은 표시를 쓴다. (06_08 → 06~08)
 const shortTime = (t: string) => `${t.slice(0, 2)}~${t.slice(3)}`
 
@@ -35,8 +36,13 @@ function FilterPanel({ applied, onApply, onRecommend, hidden, availableDayTypes 
     const list = draft[key].includes(item) ? draft[key].filter((v) => v !== item) : [...draft[key], item]
     set(key, order.filter((v) => list.includes(v)))
   }
+  const togglePurpose = (item: Purpose) => {
+    const list = draft.purposes.includes(item) ? draft.purposes.filter((v) => v !== item) : [...draft.purposes, item]
+    set('purposes', PURPOSES.filter((v) => list.includes(v)))
+  }
   const ages = DEFAULT_QUERY.ageGroups
   const invalid = draft.ageGroups.length === 0 || draft.timeBands.length === 0
+  const noPurpose = draft.purposes.length === 0
 
   return (
     <section className="panel filter-panel" hidden={hidden}>
@@ -126,12 +132,23 @@ function FilterPanel({ applied, onApply, onRecommend, hidden, availableDayTypes 
             })}
           </div>
         </fieldset>
+
+        <fieldset>
+          <legend>게시대 용도 <small>추천 대상 · 복수 선택</small></legend>
+          <div className="chips cols3">
+            {PURPOSES.map((p) => (
+              <label key={p}><input type="checkbox" checked={draft.purposes.includes(p)} onChange={() => togglePurpose(p)} />
+                <span>{PURPOSE_LABEL[p]}</span></label>
+            ))}
+          </div>
+        </fieldset>
       </div>
 
       <div className="panel-actions">
         {invalid && <p className="hint">연령대와 시간대를 하나 이상 선택하세요.</p>}
+        {!invalid && noPurpose && <p className="hint">추천하려면 게시대 용도를 하나 이상 선택하세요.</p>}
         <button type="button" className="btn primary" disabled={invalid} onClick={() => onApply(draft)}>조건 적용</button>
-        <button type="button" className="btn" disabled={invalid} onClick={() => onRecommend(draft)}>
+        <button type="button" className="btn" disabled={invalid || noPurpose} onClick={() => onRecommend(draft)}>
           추천 분석하기
         </button>
       </div>
