@@ -121,6 +121,8 @@ export interface PopulationQuery {
   season: 'SPRING' | 'SUMMER' | 'AUTUMN' | 'WINTER'
   month: number
   dayType: 'ALL' | 'WEEKDAY' | 'WEEKEND'
+  /** 추천 대상 게시대 용도. 추천 요청에만 쓰고 인구 조회에는 쓰지 않는다. */
+  purposes: Purpose[]
 }
 
 /** 지도 구현(Naver / Leaflet)이 공통으로 받는 값 */
